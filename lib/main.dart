@@ -4,17 +4,16 @@ import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 
 void main() {
-  runApp(const FitnessMetabolismApp());
+  runApp(const MyApp());
 }
 
-class FitnessMetabolismApp extends StatelessWidget {
-  const FitnessMetabolismApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'Fitness & Metabolism',
-      debugShowCheckedModeBanner: false,
+      title: 'Fitness Metabolism',
       theme: AppTheme.dark(),
       routerConfig: AppRouter.router,
     );

@@ -5,28 +5,23 @@
 // gestures. You can also use WidgetTester to find child widgets in the widget
 // tree, read text, and verify that the values of widget properties are correct.
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fitness_metabolism_app/main.dart';
 
 void main() {
-  testWidgets('Bottom navigation switches tabs', (WidgetTester tester) async {
-    await tester.pumpWidget(const FitnessMetabolismApp());
-    await tester.pumpAndSettle();
+  testWidgets('App boots to login screen', (WidgetTester tester) async {
+    await tester.pumpWidget(const MyApp());
 
-    expect(find.text('Home'), findsWidgets);
-    expect(find.text('Plans'), findsWidgets);
-    expect(find.text('Videos'), findsWidgets);
-    expect(find.text('Profile'), findsWidgets);
+    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.text('Sign in'), findsOneWidget);
 
-    expect(find.text('Dashboard'), findsOneWidget);
+    // Basic interaction: ensure the sign-in button exists and is tappable.
+    await tester.tap(find.text('Sign in'));
+    await tester.pump();
 
-    await tester.tap(find.text('Plans'));
-    await tester.pumpAndSettle();
-    expect(find.text('Plans'), findsWidgets);
-
-    await tester.tap(find.text('Videos'));
-    await tester.pumpAndSettle();
-    expect(find.text('Videos'), findsWidgets);
+    // We should still be on login because form validation prevents empty submit.
+    expect(find.text('Welcome back'), findsOneWidget);
   });
 }

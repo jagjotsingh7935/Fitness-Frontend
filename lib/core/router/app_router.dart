@@ -1,75 +1,80 @@
 import 'package:go_router/go_router.dart';
 
-import '../../features/home/presentation/pages/home_page.dart';
-import '../../features/plans/presentation/pages/plans_page.dart';
-import '../../features/profile/presentation/pages/admin_dashboard_page.dart';
-import '../../features/profile/presentation/pages/profile_page.dart';
-import '../../features/profile/presentation/pages/trainer_dashboard_page.dart';
-import '../../features/profile/presentation/pages/client_dashboard_page.dart';
-import '../../features/videos/presentation/pages/videos_page.dart';
-import '../widgets/bottom_nav_shell.dart';
+import '../../features/auth/presentation/login_page.dart';
+import '../../features/client/presentation/client_shell_page.dart';
+import '../../features/client/presentation/pages/client_exercises_page.dart';
+import '../../features/client/presentation/pages/client_home_page.dart';
+import '../../features/client/presentation/pages/client_plans_page.dart';
+import '../../features/client/presentation/pages/client_profile_page.dart';
+import '../../features/client/presentation/pages/client_videos_page.dart';
+import '../../features/client/presentation/pages/workout_active_page.dart';
 
 class AppRouter {
-  static const homePath = '/home';
-  static const plansPath = '/plans';
-  static const videosPath = '/videos';
-  static const profilePath = '/profile';
+  static const loginPath = '/login';
+  static const clientPath = '/client';
 
-  static const adminDashboardPath = '/profile/admin';
-  static const trainerDashboardPath = '/profile/trainer';
-  static const clientDashboardPath = '/profile/client';
-
-  static final GoRouter router = GoRouter(
-    initialLocation: homePath,
-    routes: [
+  static GoRouter router = GoRouter(
+    initialLocation: loginPath,
+    routes: <RouteBase>[
+      GoRoute(
+        path: loginPath,
+        name: 'login',
+        builder: (context, state) => const LoginPage(),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
-          return BottomNavShell(navigationShell: navigationShell);
+          return ClientShellPage(navigationShell: navigationShell);
         },
-        branches: [
+        branches: <StatefulShellBranch>[
           StatefulShellBranch(
-            routes: [
+            routes: <RouteBase>[
               GoRoute(
-                path: homePath,
-                builder: (context, state) => const HomePage(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: plansPath,
-                builder: (context, state) => const PlansPage(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: videosPath,
-                builder: (context, state) => const VideosPage(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: profilePath,
-                builder: (context, state) => const ProfilePage(),
-                routes: [
+                path: clientPath,
+                name: 'client_home',
+                builder: (context, state) => const ClientHomePage(),
+                routes: <RouteBase>[
                   GoRoute(
-                    path: 'admin',
-                    builder: (context, state) => const AdminDashboardPage(),
-                  ),
-                  GoRoute(
-                    path: 'trainer',
-                    builder: (context, state) => const TrainerDashboardPage(),
-                  ),
-                  GoRoute(
-                    path: 'client',
-                    builder: (context, state) => const ClientDashboardPage(),
+                    path: 'workout-active',
+                    name: 'workout_active',
+                    builder: (context, state) => const WorkoutActivePage(),
                   ),
                 ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: <RouteBase>[
+              GoRoute(
+                path: '$clientPath/exercises',
+                name: 'client_exercises',
+                builder: (context, state) => const ClientExercisesPage(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: <RouteBase>[
+              GoRoute(
+                path: '$clientPath/plans',
+                name: 'client_plans',
+                builder: (context, state) => const ClientPlansPage(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: <RouteBase>[
+              GoRoute(
+                path: '$clientPath/videos',
+                name: 'client_videos',
+                builder: (context, state) => const ClientVideosPage(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: <RouteBase>[
+              GoRoute(
+                path: '$clientPath/profile',
+                name: 'client_profile',
+                builder: (context, state) => const ClientProfilePage(),
               ),
             ],
           ),
