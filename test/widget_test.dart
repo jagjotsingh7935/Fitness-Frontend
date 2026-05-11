@@ -5,12 +5,21 @@
 // gestures. You can also use WidgetTester to find child widgets in the widget
 // tree, read text, and verify that the values of widget properties are correct.
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fitness_metabolism_app/injection_container.dart';
 import 'package:fitness_metabolism_app/main.dart';
 
 void main() {
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    await InjectionContainer.init();
+  });
+
+  tearDownAll(() async {
+    await InjectionContainer.sl.reset();
+  });
+
   testWidgets('App boots to login screen', (WidgetTester tester) async {
     await tester.pumpWidget(const MyApp());
 

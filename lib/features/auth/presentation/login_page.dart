@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../injection_container.dart';
 import 'bloc/login_cubit.dart';
 
 class LoginPage extends StatelessWidget {
@@ -11,7 +12,10 @@ class LoginPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(create: (_) => LoginCubit(), child: const _LoginView());
+    return BlocProvider(
+      create: (_) => InjectionContainer.sl<LoginCubit>(),
+      child: const _LoginView(),
+    );
   }
 }
 
@@ -71,7 +75,8 @@ class _LoginViewState extends State<_LoginView> {
               child: Padding(
                 padding: const EdgeInsets.all(20),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     const SizedBox(height: 24),
                     Text(
@@ -92,6 +97,8 @@ class _LoginViewState extends State<_LoginView> {
                         child: Form(
                           key: _formKey,
                           child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
                               TextFormField(
                                 controller: _emailController,
@@ -190,10 +197,45 @@ class _LoginViewState extends State<_LoginView> {
                                   );
                                 },
                               ),
+                              const SizedBox(height: 12),
+                              TextButton(
+                                onPressed: () =>
+                                    context.push(AppRouter.loginOtpPath),
+                                child: const Text('Login with OTP'),
+                              ),
                             ],
                           ),
                         ),
                       ),
+                    ),
+                    const SizedBox(height: 16),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          "Don't have an account? ",
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(
+                                color: AppColors.text.withValues(alpha: 0.7),
+                              ),
+                        ),
+                        GestureDetector(
+                          onTap: () =>
+                              context.push(AppRouter.clientSignupPath),
+                          child: Text(
+                            'Sign Up',
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                  color: AppColors.primary,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                          ),
+                        ),
+                      ],
                     ),
                     const Spacer(),
                     Text(

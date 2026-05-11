@@ -1,5 +1,7 @@
 import 'package:go_router/go_router.dart';
 
+import '../../features/auth/presentation/client_signup_page.dart';
+import '../../features/auth/presentation/login_otp_page.dart';
 import '../../features/auth/presentation/login_page.dart';
 import '../../features/client/presentation/client_shell_page.dart';
 import '../../features/client/presentation/pages/client_exercises_page.dart';
@@ -11,6 +13,8 @@ import '../../features/client/presentation/pages/workout_active_page.dart';
 
 class AppRouter {
   static const loginPath = '/login';
+  static const loginOtpPath = '$loginPath/otp';
+  static const clientSignupPath = '$loginPath/signup';
   static const clientPath = '/client';
 
   static GoRouter router = GoRouter(
@@ -20,6 +24,18 @@ class AppRouter {
         path: loginPath,
         name: 'login',
         builder: (context, state) => const LoginPage(),
+        routes: <RouteBase>[
+          GoRoute(
+            path: 'otp',
+            name: 'login_otp',
+            builder: (context, state) => const LoginOtpPage(),
+          ),
+          GoRoute(
+            path: 'signup',
+            name: 'client_signup',
+            builder: (context, state) => const ClientSignupPage(),
+          ),
+        ],
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
